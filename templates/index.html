@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce Product Analysis</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+            color: #1f2937;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        .container {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+        header {
+            background: #111827;
+            color: #ffffff;
+            padding: 12px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .menu {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .menu a {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 0.92rem;
+            padding: 4px 6px;
+        }
+        .menu a:hover {
+            color: #ffffff;
+        }
+        .menu .login-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-weight: 600;
+        }
+        .menu .login-btn:hover {
+            background: #1d4ed8;
+            color: #ffffff;
+        }
+        .menu-toggle {
+            display: none;
+            border: 1px solid #374151;
+            background: #111827;
+            color: #e5e7eb;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        main.container {
+            padding-top: 84px;
+        }
+        .hero {
+            padding: 56px 0 28px;
+            text-align: center;
+        }
+        .hero h1 {
+            margin-bottom: 10px;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+        }
+        .hero p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: #374151;
+        }
+        .hero-actions {
+            margin-top: 18px;
+        }
+        .hero-login-btn {
+            background: #2563eb;
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: min(260px, 85vw);
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+        .hero-login-btn:hover {
+            background: #1d4ed8;
+        }
+        section {
+            padding: 26px 0;
+            scroll-margin-top: 88px;
+        }
+        .section-title {
+            margin-bottom: 12px;
+        }
+        .card-grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+        }
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        .footer {
+            background: #111827;
+            color: #d1d5db;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 22px;
+        }
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #111827;
+                padding: 10px 4%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                border-top: 1px solid #1f2937;
+            }
+            .menu.open {
+                display: flex;
+            }
+            .menu a {
+                width: 100%;
+                padding: 8px 6px;
+            }
+            .menu .login-btn {
+                display: inline-block;
+                width: auto;
+            }
+            main.container {
+                padding-top: 76px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="brand">Ecommerce Product Analyzer</div>
+                <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+                <div class="menu">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#technology">Technology Used</a>
+                    <a href="#product-analysis">Product Analysis</a>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#features">Features</a>
+                    <a class="login-btn" href="#login">Login</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="home" class="hero">
+            <h1>Understand Products. Drive Better Ecommerce Decisions.</h1>
+            <p>
+                This application helps teams collect product data, analyze performance trends,
+                and visualize insights through an easy-to-use dashboard.
+            </p>
+            <div class="hero-actions">
+                <a class="hero-login-btn" href="/login">Go to Login</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 class="section-title">About</h2>
+            <div class="card">
+                <p>
+                    The platform is built to simplify end-to-end ecommerce analytics. From product-level
+                    metrics to high-level business summaries, it gives a clear picture of what is working
+                    and where optimization is needed.
+                </p>
+            </div>
+        </section>
+
+        <section id="technology">
+            <h2 class="section-title">Technology Used</h2>
+            <div class="card-grid">
+                <article class="card">
+                    <h3>Backend</h3>
+                    <p>Python and Flask for APIs and server-side logic.</p>
+                </article>
+                <article class="card">
+                    <h3>Frontend</h3>
+                    <p>HTML and CSS for responsive and simple UI design.</p>
+                </article>
+                <article class="card">
+                    <h3>Data Handling</h3>
+                    <p>CSV/structured datasets for product and sales analysis.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="product-analysis">
+            <h2 class="section-title">Product Analysis</h2>
+            <div class="card">
+                <p>
+                    Analyze sales, ratings, categories, and demand patterns to identify top products,
+                    underperformers, and growth opportunities.
+                </p>
+            </div>
+        </section>
+
+        <section id="dashboard">
+            <h2 class="section-title">Dashboard</h2>
+            <div class="card">
+                <p>
+                    A centralized dashboard displays key KPIs such as revenue, order trends, top categories,
+                    and product performance snapshots for quick decision-making.
+                </p>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2 class="section-title">Features</h2>
+            <div class="card-grid">
+                <article class="card"><h3>Insight Cards</h3><p>Important metrics at a glance.</p></article>
+                <article class="card"><h3>Trend Tracking</h3><p>Monitor product performance over time.</p></article>
+                <article class="card"><h3>Category Comparison</h3><p>Compare categories and spot winners.</p></article>
+                <article class="card"><h3>Health Endpoint</h3><p>API status check via <code>/health</code>.</p></article>
+            </div>
+        </section>
+
+        <section id="login">
+            <h2 class="section-title">Login</h2>
+            <div class="card">
+                <p>
+                    Secure login is included for authenticated access to dashboards and analysis tools.
+                    This section can later be connected to full user authentication.
+                </p>
+                <p>
+                    <a class="hero-login-btn" href="/login">Open Login Page</a>
+                </p>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Contact</h2>
+            <div class="card">
+                <p>Email: support@ecommerceanalyzer.com</p>
+                <p>Phone: +91-00000-00000</p>
+                <p>Address: Your City, India</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">Ecommerce Product Analyzer - Flask Landing Page</div>
+    </footer>
+    <script>
+        const menuToggleButton = document.querySelector(".menu-toggle");
+        const menu = document.querySelector(".menu");
+        const menuLinks = document.querySelectorAll(".menu a");
+
+        if (menuToggleButton && menu) {
+            menuToggleButton.addEventListener("click", function () {
+                const isOpen = menu.classList.toggle("open");
+                menuToggleButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            });
+        }
+
+        menuLinks.forEach(function (link) {
+            link.addEventListener("click", function () {
+                if (window.innerWidth <= 900 && menu && menu.classList.contains("open")) {
+                    menu.classList.remove("open");
+                    if (menuToggleButton) {
+                        menuToggleButton.setAttribute("aria-expanded", "false");
+                    }
+                }
+            });
+        });
+
+        const smoothLinks = document.querySelectorAll('a[href^="#"]');
+        smoothLinks.forEach(function (link) {
+            link.addEventListener("click", function (event) {
+                const targetId = link.getAttribute("href");
+                if (!targetId || targetId === "#") {
+                    return;
+                }
+                const target = document.querySelector(targetId);
+                if (!target) {
+                    return;
+                }
+                event.preventDefault();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        });
+    </script>
+</body>
+</html>

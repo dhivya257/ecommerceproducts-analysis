@@ -1,0 +1,51 @@
+#,Name,Category,Price($),Rating,Reviews,Delivery(days),Returns(%),Discount(%),Brand,ValueScore,Recommended
+1,EcoPhone Case,Electronics,8.99,4.7,312,2,2,10,GreenTech,52.28,Yes
+2,USB-C Hub,Electronics,19.99,4.5,520,3,1,5,LinkPro,22.51,No
+3,Wireless Earbuds,Electronics,34.99,4.1,890,2,3,15,SoundWave,11.72,No
+4,LED Desk Lamp,Home,15.5,4.6,210,4,2,0,BrightLife,29.68,No
+5,Yoga Mat,Sports,12.99,4.8,650,3,1,20,FlexFit,36.95,Yes
+6,Stainless Bottle,Kitchen,9.49,4.9,1020,2,0,0,HydraMax,51.63,Yes
+7,Notebook 200pg,Stationery,4.99,4.6,300,5,1,0,PaperCo,92.18,Yes
+8,Running Shoes,Sports,49.99,4.3,430,3,5,10,SpeedStep,8.6,No
+9,Cotton T-Shirt,Clothing,7.99,4.4,780,4,8,5,BasicWear,55.07,No
+10,Blender 500W,Kitchen,29.99,4,340,3,4,10,MixMaster,13.34,No
+11,Phone Stand,Electronics,6.5,4.5,460,2,1,0,DesKool,69.23,Yes
+12,Throw Pillow,Home,11.99,4.2,190,5,3,5,CosyHome,35.03,No
+13,Resistance Bands,Sports,8.49,4.7,820,3,2,0,FlexFit,55.36,Yes
+14,Ceramic Mug,Kitchen,5.99,4.8,550,2,1,0,BrewTime,80.13,Yes
+15,Pen Set 12pc,Stationery,3.99,4.5,410,4,0,0,PaperCo,112.78,Yes
+16,Smart Watch,Electronics,89.99,4.2,1100,2,6,20,TechTime,4.67,No
+17,Denim Jeans,Clothing,24.99,4.1,290,5,12,10,UrbanStyle,16.41,No
+18,Cast Iron Pan,Kitchen,22.5,4.9,680,4,1,0,IronChef,21.78,No
+19,Bookshelf 3-tier,Home,39.99,4,160,7,4,15,WoodWorks,10,No
+20,Compression Socks,Sports,6.99,4.6,730,3,2,0,ActiveStep,65.81,Yes
+21,Sticky Notes 10pk,Stationery,2.99,4.4,600,5,0,0,PaperCo,147.16,No
+22,Laptop Sleeve,Electronics,10.99,4.5,360,2,2,5,DesKool,40.95,Yes
+23,Scented Candle,Home,8.5,4.7,430,3,1,10,AromaBliss,55.29,Yes
+24,Jump Rope,Sports,5.99,4.6,510,3,0,0,ActiveStep,76.79,Yes
+25,Glass Meal Prep,Kitchen,14.99,4.8,760,2,1,0,FreshStore,32.02,Yes
+26,Mechanical Keyboard,Electronics,54.99,4.4,670,3,3,15,KeyKing,8,No
+27,Winter Jacket,Clothing,59.99,4.3,210,4,8,20,NorthStyle,7.17,No
+28,Bamboo Cutting Board,Kitchen,11.5,4.7,490,3,1,0,EcoKitchen,40.87,Yes
+29,Wall Clock,Home,17.99,4.3,145,5,3,5,TimeCraft,23.9,No
+30,Foam Roller,Sports,13.99,4.5,390,3,2,10,FlexFit,32.17,Yes
+31,Highlighter Set 6pc,Stationery,4.49,4.6,520,4,0,0,BrightMark,102.45,Yes
+32,Portable Charger,Electronics,18.99,4.3,810,2,4,10,PowerCell,22.64,No
+33,Linen Bedsheet Set,Home,28.99,4.6,320,4,2,10,SleepWell,15.87,No
+34,Swim Goggles,Sports,7.99,4.5,280,3,1,0,AquaGear,56.32,Yes
+35,Coffee Grinder,Kitchen,24.99,4.4,440,3,3,5,BrewTime,17.61,No
+36,Sketch Pad A4,Stationery,6.99,4.5,340,4,1,0,ArtLine,64.38,Yes
+37,Bluetooth Speaker,Electronics,27.99,4.2,920,2,5,15,SoundWave,15.01,No
+38,Fleece Hoodie,Clothing,19.99,4.5,560,4,4,10,CozyWear,22.51,No
+39,Non-stick Pan,Kitchen,16.99,4.6,580,3,2,0,CookEasy,27.07,No
+40,Accent Chair,Home,79.99,4.1,98,7,6,20,WoodWorks,5.13,No
+41,Ankle Weights 2lb,Sports,9.99,4.4,460,3,1,0,ActiveStep,44.04,No
+42,Index Cards 200pc,Stationery,2.49,4.3,390,5,0,0,PaperCo,172.69,No
+43,Webcam 1080p,Electronics,32.99,4.1,740,2,5,10,ClearView,12.43,No
+44,Silk Pillowcase,Home,13.49,4.8,670,3,1,5,SleepWell,35.58,Yes
+45,Leggings,Clothing,11.99,4.7,890,3,3,0,FlexWear,39.2,Yes
+46,Electric Kettle,Kitchen,21.99,4.5,510,3,2,10,BrewTime,20.46,No
+47,Ruler Set 3pc,Stationery,1.99,4.2,280,5,0,0,PaperCo,211.06,No
+48,Monitor Stand,Electronics,23.99,4.6,590,3,2,5,DesKool,19.17,No
+49,Fleece Blanket,Home,16.5,4.7,740,4,1,0,CosyHome,28.48,No
+50,Swim Cap,Sports,4.99,4.4,210,3,0,0,AquaGear,88.18,No

@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Ecommerce Product Analyzer</title>
+    <style>
+        :root {
+            --bg-app: #f1f5f9;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --sidebar: #0f172a;
+            --sidebar-hover: #1e293b;
+            --sidebar-active: #2563eb;
+            --header: #ffffff;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+            --sidebar-width: 260px;
+            --header-height: 56px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg-app);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .app {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .app-header {
+            height: var(--header-height);
+            flex-shrink: 0;
+            background: var(--header);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px 0 24px;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: var(--shadow);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: -0.02em;
+        }
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            line-height: 1.2;
+        }
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+        .brand-tag {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .badge-admin {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #0369a1;
+            background: #e0f2fe;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .btn-header {
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        .btn-header:hover { background: var(--bg-app); }
+
+        .app-body {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+        }
+        .sidebar {
+            width: var(--sidebar-width);
+            flex-shrink: 0;
+            background: var(--sidebar);
+            color: #94a3b8;
+            display: flex;
+            flex-direction: column;
+            padding: 16px 0 20px;
+            position: sticky;
+            top: var(--header-height);
+            align-self: flex-start;
+            height: calc(100vh - var(--header-height));
+            overflow-y: auto;
+        }
+        .nav-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #475569;
+            padding: 8px 20px 6px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 18px;
+            margin: 2px 10px;
+            border-radius: 10px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: none;
+            background: none;
+            width: calc(100% - 20px);
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+        }
+        .nav-item svg {
+            flex-shrink: 0;
+            opacity: 0.85;
+        }
+        .nav-item:hover {
+            background: var(--sidebar-hover);
+            color: #f1f5f9;
+        }
+        .nav-item.active {
+            background: rgba(37, 99, 235, 0.2);
+            color: #fff;
+        }
+        .nav-item.active svg { opacity: 1; }
+        .nav-item.logout {
+            color: #fca5a5;
+            margin-top: auto;
+        }
+        .nav-item.logout:hover {
+            background: rgba(220, 38, 38, 0.15);
+            color: #fecaca;
+        }
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid #1e293b;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 24px 28px 40px;
+            overflow-x: hidden;
+        }
+        .main-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        section.page-section {
+            scroll-margin-top: calc(var(--header-height) + 16px);
+            margin-bottom: 28px;
+        }
+        .section-head {
+            margin-bottom: 16px;
+        }
+        .section-head h1 {
+            margin: 0 0 4px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .section-head p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .main-topnav {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px 18px;
+            margin-bottom: 22px;
+        }
+        .main-topnav-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 14px;
+        }
+        .main-search-wrap {
+            flex: 1;
+            min-width: 200px;
+            max-width: 420px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .main-search-wrap svg {
+            position: absolute;
+            left: 12px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        .main-search-wrap input {
+            width: 100%;
+            padding: 10px 12px 10px 40px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: #f8fafc;
+        }
+        .main-search-wrap input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+        .date-range-select {
+            padding: 9px 32px 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-family: inherit;
+            background: #fff;
+            color: var(--text);
+            cursor: pointer;
+            min-width: 150px;
+        }
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #fff;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            position: relative;
+            flex-shrink: 0;
+        }
+        .icon-btn:hover {
+            background: #f8fafc;
+            color: var(--text);
+        }
+        .notif-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+        .profile-block {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 4px 4px 8px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            margin-left: auto;
+        }
+        .profile-block:hover {
+            background: #f8fafc;
+            border-color: var(--border);
+        }
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+        .profile-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            min-width: 0;
+        }
+        .profile-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .profile-email {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 160px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 18px 18px 18px 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+        .stat-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+        .stat-card-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+        .stat-card-icon.sales { background: #dbeafe; color: #1d4ed8; }
+        .stat-card-icon.orders { background: #fef3c7; color: #b45309; }
+        .stat-card-icon.products { background: #e0e7ff; color: #4338ca; }
+        .stat-card-icon.good { background: #d1fae5; color: #047857; }
+        .stat-card-icon.bad { background: #fee2e2; color: #b91c1c; }
+        .stat-card-body { min-width: 0; flex: 1; }
+        .stat-card-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 4px;
+        }
+        .stat-card-value {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .stat-card-hint {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        .card h2 {
+            margin: 0 0 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .dataset-info {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            background: var(--accent-soft);
+        }
+        .banner {
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .banner.success {
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+        }
+        .banner.error {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+        .hint {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+        .dataset-info code {
+            font-size: 0.82rem;
+            background: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        #analysisFieldset {
+            border: none;
+            margin: 0;
+            padding: 0;
+        }
+        #analysisFieldset:disabled {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+        .controls {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            align-items: end;
+        }
+        .field label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .field select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: #fff;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .table-wrap--tall {
+            max-height: min(560px, 72vh);
+            overflow: auto;
+        }
+        .table-wrap--tall thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            box-shadow: 0 1px 0 var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+        th, td {
+            padding: 11px 14px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        tr:last-child td { border-bottom: none; }
+        .empty-msg {
+            color: var(--text-muted);
+            padding: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .preview-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .chart-row {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        .chart-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            min-height: 280px;
+        }
+        .chart-box h3 {
+            margin: 0 0 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #475569;
+        }
+        .chart-canvas-wrap {
+            position: relative;
+            height: 220px;
+        }
+        .charts-waiting {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-muted);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            background: #f8fafc;
+        }
+        .charts-waiting[hidden] { display: none !important; }
+        #chartsActive[hidden] { display: none !important; }
+
+        .placeholder-card {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--text-muted);
+        }
+        .placeholder-card strong {
+            display: block;
+            color: var(--text);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .prediction-summary-card {
+            display: grid;
+            grid-template-columns: minmax(240px, 320px) 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+        @media (max-width: 768px) {
+            .prediction-summary-card { grid-template-columns: 1fr; }
+        }
+        .prediction-chart-wrap {
+            position: relative;
+            height: 260px;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+        .prediction-pcts {
+            display: grid;
+            gap: 14px;
+        }
+        .prediction-pct-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+        }
+        .prediction-pct-row.good { border-left: 4px solid #059669; }
+        .prediction-pct-row.bad { border-left: 4px solid #dc2626; }
+        .prediction-pct-row.neutral { border-left: 4px solid #94a3b8; }
+        .prediction-pct-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .prediction-pct-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .prediction-pct-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+        .prediction-footnote {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+
+        .ai-insights-card {
+            margin-top: 22px;
+        }
+        .ai-insights-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 12px 16px;
+            margin-bottom: 18px;
+        }
+        .ai-badge {
+            flex-shrink: 0;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: #fff;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+        .ai-insights-head h2 {
+            margin: 0;
+            flex: 1;
+            min-width: 200px;
+            font-size: 1.05rem;
+        }
+        .ai-insights-head .hint {
+            width: 100%;
+            margin: 0;
+        }
+        .ai-insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .ai-insight-tile {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            background: linear-gradient(180deg, #fafbff 0%, #f8fafc 100%);
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .ai-insight-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            color: #fff;
+        }
+        .ai-insight-icon.spark { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .ai-insight-icon.shield { background: linear-gradient(135deg, #059669, #0d9488); }
+        .ai-insight-icon.chart { background: linear-gradient(135deg, #2563eb, #4f46e5); }
+        .ai-insight-icon.alert { background: linear-gradient(135deg, #dc2626, #be123c); }
+        .ai-insight-tile h3 {
+            margin: 0 0 6px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .ai-insight-tile p {
+            margin: 0;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .btn-detailed-insights {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+        }
+        .btn-detailed-insights:hover {
+            filter: brightness(1.05);
+        }
+        .btn-detailed-insights svg {
+            flex-shrink: 0;
+        }
+        .ai-detailed-panel {
+            margin-top: 18px;
+            padding: 20px 20px 18px;
+            border-radius: 12px;
+            border: 1px solid #c7d2fe;
+            background: #eef2ff;
+        }
+        .ai-detailed-panel h3 {
+            margin: 0 0 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #312e81;
+        }
+        .ai-detail-block {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #c7d2fe;
+        }
+        .ai-detail-block:last-of-type {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .ai-detail-block h4 {
+            margin: 0 0 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #3730a3;
+        }
+        .ai-detail-block p {
+            margin: 0;
+            font-size: 0.84rem;
+            color: #4338ca;
+            line-height: 1.55;
+        }
+        .ai-detailed-panel .hint {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            color: #5b21b6;
+        }
+
+        @media (max-width: 900px) {
+            :root { --sidebar-width: 72px; }
+            .nav-item span { display: none; }
+            .nav-item { justify-content: center; padding: 12px; margin: 2px 8px; width: calc(100% - 16px); }
+            .nav-label { padding-left: 12px; text-align: center; }
+            .brand-text { display: none; }
+            .main { padding: 16px; }
+            .profile-block { margin-left: 0; width: 100%; justify-content: flex-start; }
+            .main-topnav-row { flex-direction: column; align-items: stretch; }
+            .main-search-wrap { max-width: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <a class="brand" href="{{ url_for('dashboard') }}">
+                <span class="brand-mark">E</span>
+                <span class="brand-text">
+                    <span class="brand-name">Ecommerce Product Analyzer</span>
+                    <span class="brand-tag">Analytics suite</span>
+                </span>
+            </a>
+            <div class="header-right">
+                <span class="badge-admin">Admin</span>
+                <a class="btn-header" href="/">Home</a>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <aside class="sidebar" id="sidebar">
+                <span class="nav-label">Menu</span>
+                <a class="nav-item active" href="#sec-dashboard" data-section="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-item" href="#sec-products" data-section="products">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    <span>Products</span>
+                </a>
+                <a class="nav-item" href="#sec-analytics" data-section="analytics">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Analytics</span>
+                </a>
+                <a class="nav-item" href="#sec-predictions" data-section="predictions">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span>Predictions</span>
+                </a>
+                <a class="nav-item" href="#sec-review" data-section="review">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>Review</span>
+                </a>
+                <a class="nav-item" href="#sec-settings" data-section="settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <span>Settings</span>
+                </a>
+                <div class="sidebar-footer">
+                    <form action="{{ url_for('logout') }}" method="post" style="margin: 0;">
+                        <button type="submit" class="nav-item logout" title="Logout">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            <span>Logout</span>
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+            <main class="main">
+                <div class="main-inner">
+                    <section class="page-section" id="sec-dashboard">
+                        {% set s = stats if stats is not none else {
+                            'total_sales': 0, 'total_orders': 0, 'total_products': 0,
+                            'good_products': 0, 'bad_products': 0
+                        } %}
+                        <nav class="main-topnav" aria-label="Dashboard toolbar">
+                            <div class="main-topnav-row">
+                                <div class="main-search-wrap">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    <input type="search" name="q" placeholder="Search products, SKUs, categories…" autocomplete="off" aria-label="Search" />
+                                </div>
+                                <label class="visually-hidden" for="dateRange">Date range</label>
+                                <select id="dateRange" class="date-range-select" aria-label="Date range">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30" selected>Last 30 days</option>
+                                    <option value="90">Last 90 days</option>
+                                    <option value="365">Last 12 months</option>
+                                    <option value="ytd">Year to date</option>
+                                    <option value="custom">Custom range</option>
+                                </select>
+                                <button type="button" class="icon-btn" title="Notifications" aria-label="Notifications">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                                    <span class="notif-dot" aria-hidden="true"></span>
+                                </button>
+                                <div class="profile-block">
+                                    <div class="profile-avatar" aria-hidden="true">A</div>
+                                    <div class="profile-text">
+                                        <span class="profile-name">Admin</span>
+                                        <span class="profile-email" title="admin@ecommerce.com">admin@ecommerce.com</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                        <div class="section-head">
+                            <h1>Dashboard</h1>
+                            <p>Overview of your product dataset and platform status.</p>
+                        </div>
+                        <div class="stats-grid">
+                            <article class="stat-card">
+                                <div class="stat-card-icon sales" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                </div>
+                                <div class="stat-card-body">
+                                    <div class="stat-card-label">Total sales</div>
+                                    <div class="stat-card-value">{% if stats is none %}—{% else %}₹ {{ "{:,.0f}".format(s.total_sales) }}{% endif %}</div>
+                                    <div class="stat-card-hint">Estimated GMV (price × reviews) or sum of revenue / sales columns</div>
+                                </div>
+                            </article>
+                            <article class="stat-card">
+                                <div class="stat-card-icon orders" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                </div>
+                                <div class="stat-card-body">
+                                    <div class="stat-card-label">Total orders</div>
+                                    <div class="stat-card-value">{% if stats is none %}—{% else %}{{ "{:,}".format(s.total_orders) }}{% endif %}</div>
+                                    <div class="stat-card-hint">Units from sales column (or row count)</div>
+                                </div>
+                            </article>
+                            <article class="stat-card">
+                                <div class="stat-card-icon products" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                                </div>
+                                <div class="stat-card-body">
+                                    <div class="stat-card-label">Total products</div>
+                                    <div class="stat-card-value">{% if stats is none %}—{% else %}{{ "{:,}".format(s.total_products) }}{% endif %}</div>
+                                    <div class="stat-card-hint">Rows in preloaded catalog</div>
+                                </div>
+                            </article>
+                            <article class="stat-card">
+                                <div class="stat-card-icon good" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                </div>
+                                <div class="stat-card-body">
+                                    <div class="stat-card-label">Good products</div>
+                                    <div class="stat-card-value">{% if stats is none %}—{% else %}{{ s.good_products }}{% endif %}</div>
+                                    <div class="stat-card-hint">Rating ≥ 4.0</div>
+                                </div>
+                            </article>
+                            <article class="stat-card">
+                                <div class="stat-card-icon bad" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                                </div>
+                                <div class="stat-card-body">
+                                    <div class="stat-card-label">Bad products</div>
+                                    <div class="stat-card-value">{% if stats is none %}—{% else %}{{ s.bad_products }}{% endif %}</div>
+                                    <div class="stat-card-hint">Rating &lt; 4.0</div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="card">
+                            <h2>Dataset</h2>
+                            <div class="dataset-info">
+                                {% if dataset_error %}
+                                    <div class="banner error">{{ dataset_error }}</div>
+                                    <p class="hint">Dataset is embedded in the application code.</p>
+                                {% else %}
+                                    <div class="banner success">
+                                        Loaded <strong>{{ dataset_rows|length }}</strong> row(s) from embedded static dataset.
+                                    </div>
+                                    <p class="hint">Dataset is static and embedded in the code. No external file required.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page-section" id="sec-products">
+                        <div class="section-head">
+                            <h1>Products</h1>
+                            <p>Full-field preview from the preloaded product catalog.</p>
+                        </div>
+                        <div class="card">
+                            <h2>Data preview</h2>
+                            <p id="previewMeta" class="preview-meta"></p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead id="previewHead">
+                                        {% if dataset_error %}
+                                            <tr><th class="empty-msg" colspan="99">{{ dataset_error }}</th></tr>
+                                        {% else %}
+                                            <tr><th class="empty-msg" colspan="99">Loading preview…</th></tr>
+                                        {% endif %}
+                                    </thead>
+                                    <tbody id="previewBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page-section" id="sec-analytics">
+                        <div class="section-head">
+                            <h1>Analytics</h1>
+                            <p>Filter metrics and explore category performance and trends.</p>
+                        </div>
+                        <div class="card" style="margin-bottom: 20px;">
+                            <h2>Product analysis controls</h2>
+                            {% if dataset_error %}
+                                <p class="hint" style="margin-bottom:12px;">Analysis is disabled until the dataset file is available.</p>
+                            {% endif %}
+                            <fieldset id="analysisFieldset" {% if dataset_error %}disabled{% endif %}>
+                                <div class="controls">
+                                    <div class="field">
+                                        <label for="metric">Metric focus</label>
+                                        <select id="metric">
+                                            <option value="sales">Sales / reviews volume</option>
+                                            <option value="rating">Rating</option>
+                                            <option value="revenue">Price / revenue</option>
+                                            <option value="value_score">Value score</option>
+                                            <option value="recommended">Recommended (Yes/No)</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="categoryFilter">Category filter</label>
+                                        <select id="categoryFilter">
+                                            <option value="all">All categories</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="sortBy">Sort preview by</label>
+                                        <select id="sortBy">
+                                            <option value="default">File order</option>
+                                            <option value="sales_desc">Sales (high to low)</option>
+                                            <option value="name_asc">Name (A–Z)</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="rowLimit">Preview rows</label>
+                                        <select id="rowLimit">
+                                            <option value="all" selected>All rows</option>
+                                            <option value="10">10</option>
+                                            <option value="25">25</option>
+                                            <option value="50">50</option>
+                                            <option value="100">100</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="card">
+                            <h2>Charts and analytics</h2>
+                            <div id="chartsWaiting" class="charts-waiting" {% if not dataset_error %}hidden{% endif %}>
+                                {% if dataset_error %}
+                                    Charts cannot be generated until a valid dataset is loaded.
+                                {% endif %}
+                            </div>
+                            <div id="chartsActive" class="chart-row" {% if dataset_error %}hidden{% endif %}>
+                                <div class="chart-box">
+                                    <h3>Sales by category</h3>
+                                    <div class="chart-canvas-wrap"><canvas id="chartBar"></canvas></div>
+                                </div>
+                                <div class="chart-box">
+                                    <h3>Category mix</h3>
+                                    <div class="chart-canvas-wrap"><canvas id="chartPie"></canvas></div>
+                                </div>
+                                <div class="chart-box">
+                                    <h3>Trend (row index vs metric)</h3>
+                                    <div class="chart-canvas-wrap"><canvas id="chartLine"></canvas></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page-section" id="sec-predictions">
+                        <div class="section-head">
+                            <h1>Predictions</h1>
+                            <p>Quality outlook from rating-based signals (proxy for product performance prediction).</p>
+                        </div>
+                        {% if prediction_summary %}
+                        <div class="card">
+                            <h2>Product prediction summary</h2>
+                            <p class="hint" style="margin-top:0;margin-bottom:18px;">
+                                Donut shows share of catalog by predicted tier. Percentages are of total products; rated-only split is shown when both good and bad exist.
+                            </p>
+                            <div class="prediction-summary-card">
+                                <div class="prediction-chart-wrap">
+                                    <canvas id="chartPredictionDonut" aria-label="Good versus bad product prediction chart"></canvas>
+                                </div>
+                                <div>
+                                    <div class="prediction-pcts">
+                                        <div class="prediction-pct-row good">
+                                            <div>
+                                                <div class="prediction-pct-label">Predicted good</div>
+                                                <div class="prediction-pct-sub">Rating ≥ 4.0 · {{ prediction_summary.good }} SKU(s)</div>
+                                            </div>
+                                            <div class="prediction-pct-value">{{ prediction_summary.good_pct }}%</div>
+                                        </div>
+                                        <div class="prediction-pct-row bad">
+                                            <div>
+                                                <div class="prediction-pct-label">Predicted at-risk</div>
+                                                <div class="prediction-pct-sub">Rating &lt; 4.0 · {{ prediction_summary.bad }} SKU(s)</div>
+                                            </div>
+                                            <div class="prediction-pct-value">{{ prediction_summary.bad_pct }}%</div>
+                                        </div>
+                                        <div class="prediction-pct-row neutral">
+                                            <div>
+                                                <div class="prediction-pct-label">Unrated / pending</div>
+                                                <div class="prediction-pct-sub">No score or not classified · {{ prediction_summary.neutral }} SKU(s)</div>
+                                            </div>
+                                            <div class="prediction-pct-value">{{ prediction_summary.neutral_pct }}%</div>
+                                        </div>
+                                    </div>
+                                    {% if prediction_summary.rated > 0 %}
+                                    <p class="prediction-footnote">
+                                        <strong>Among rated products only ({{ prediction_summary.rated }}):</strong>
+                                        {{ prediction_summary.good_pct_rated }}% predicted good vs
+                                        {{ prediction_summary.bad_pct_rated }}% predicted at-risk.
+                                    </p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="card placeholder-card">
+                            <strong>Product prediction summary</strong>
+                            Load the bundled dataset to see good vs bad quality prediction and percentages.
+                        </div>
+                        {% endif %}
+
+                        {% if stats %}
+                        <div class="card ai-insights-card">
+                            <div class="ai-insights-head">
+                                <span class="ai-badge">AI</span>
+                                <h2>Recommendation insights</h2>
+                                <p class="hint">Rule-based signals derived from your current catalog. Replace with a live model or LLM when ready.</p>
+                            </div>
+                            <div class="ai-insight-grid">
+                                <article class="ai-insight-tile">
+                                    <div class="ai-insight-icon spark" aria-hidden="true">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Revenue momentum</h3>
+                                        <p>Aggregated revenue is about <strong>₹{{ "{:,.0f}".format(stats.total_sales) }}</strong> across <strong>{{ stats.total_products }}</strong> SKUs—prioritize replenishment on high-velocity lines.</p>
+                                    </div>
+                                </article>
+                                <article class="ai-insight-tile">
+                                    <div class="ai-insight-icon shield" aria-hidden="true">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Quality confidence</h3>
+                                        <p>{% if prediction_summary %}<strong>{{ prediction_summary.good_pct }}%</strong> of the catalog sits in the predicted “good” tier (rating ≥ 4.0).{% else %}Add ratings to unlock quality-tier predictions.{% endif %}</p>
+                                    </div>
+                                </article>
+                                <article class="ai-insight-tile">
+                                    <div class="ai-insight-icon chart" aria-hidden="true">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Demand scale</h3>
+                                        <p>Combined sales volume is roughly <strong>{{ "{:,}".format(stats.total_orders) }}</strong> units—use this as a baseline for next-period forecasting.</p>
+                                    </div>
+                                </article>
+                                <article class="ai-insight-tile">
+                                    <div class="ai-insight-icon alert" aria-hidden="true">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3>Risk watchlist</h3>
+                                        <p><strong>{{ stats.bad_products }}</strong> SKU(s) below the 4.0 rating threshold—schedule pricing, content, or supplier reviews before promotion.</p>
+                                    </div>
+                                </article>
+                            </div>
+                            <button type="button" class="btn-detailed-insights" id="btnAiDetailedInsights" aria-expanded="false" aria-controls="aiDetailedInsightsPanel">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <span id="btnAiDetailedInsightsLabel">View detailed insights</span>
+                            </button>
+                            <div id="aiDetailedInsightsPanel" class="ai-detailed-panel" hidden>
+                                <h3>Detailed AI-style predictions</h3>
+                                {% for block in ai_insight_details %}
+                                <div class="ai-detail-block">
+                                    <h4>{{ block.title }}</h4>
+                                    <p>{{ block.body }}</p>
+                                </div>
+                                {% endfor %}
+                                <p class="hint">These narratives are generated from your CSV metrics (not an external LLM). Wire this panel to your AI service for live prose and scores.</p>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="card placeholder-card ai-insights-card">
+                            <strong>AI recommendation insights</strong>
+                            Load the bundled dataset to unlock insight cards and detailed predictions.
+                        </div>
+                        {% endif %}
+                    </section>
+
+                    <section class="page-section" id="sec-review">
+                        <div class="section-head">
+                            <h1>Review</h1>
+                            <p>Ratings and customer feedback overview.</p>
+                        </div>
+                        <div class="card">
+                            <h2>Top product performance</h2>
+                            <p class="hint" style="margin-top:0;margin-bottom:12px;">
+                                All columns from your dataset. Sorted by <strong>estimated GMV</strong> (price × reviews) when both exist, otherwise revenue/price, then reviews or sales volume, then rating — highest first. <strong>Every row</strong> is included (no row cap).
+                            </p>
+                            {% if dataset_error %}
+                            <div class="table-wrap">
+                                <table>
+                                    <tbody><tr><td class="empty-msg">{{ dataset_error }}</td></tr></tbody>
+                                </table>
+                            </div>
+                            {% elif top_performance_rows %}
+                            <div class="table-wrap table-wrap--tall">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            {% for col in top_performance_headers %}
+                                            <th>{{ col }}</th>
+                                            {% endfor %}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for row in top_performance_rows %}
+                                        <tr>
+                                            {% for col in top_performance_headers %}
+                                            <td>{{ row.get(col, '') }}</td>
+                                            {% endfor %}
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="hint" style="margin-top:12px;margin-bottom:0;">Showing {{ top_performance_rows|length }} row(s), {{ top_performance_headers|length }} column(s).</p>
+                            {% else %}
+                            <p class="empty-msg" style="padding:20px;">No product rows to display.</p>
+                            {% endif %}
+                        </div>
+                    </section>
+
+                    <section class="page-section" id="sec-settings">
+                        <div class="section-head">
+                            <h1>Settings</h1>
+                            <p>Data source and environment.</p>
+                        </div>
+                        <div class="card">
+                            <h2>Dataset source</h2>
+                            <p class="hint" style="margin-top:0;">The dataset is embedded statically in the application code.</p>
+                            <p style="margin:10px 0 0;">No external file required. Data is loaded from code.</p>
+                            <p class="hint">To modify the dataset, edit the static_data.py file and restart the app.</p>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    {% if not dataset_error %}
+    <script type="application/json" id="preloaded-data">{{ {"headers": dataset_headers, "rows": dataset_rows}|tojson }}</script>
+    {% endif %}
+    {% if prediction_summary %}
+    <script type="application/json" id="prediction-summary-data">{{ prediction_summary|tojson }}</script>
+    {% endif %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        let parsedRows = [];
+        let headers = [];
+        let charts = { bar: null, pie: null, line: null };
+        let hasDataset = false;
+
+        function guessColumn(headerList, candidates) {
+            const lower = headerList.map(function (h) { return String(h).toLowerCase(); });
+            for (let i = 0; i < candidates.length; i++) {
+                const idx = lower.indexOf(candidates[i]);
+                if (idx >= 0) return headerList[idx];
+            }
+            for (let j = 0; j < lower.length; j++) {
+                for (let i = 0; i < candidates.length; i++) {
+                    if (lower[j].indexOf(candidates[i]) !== -1) return headerList[j];
+                }
+            }
+            return null;
+        }
+
+        function numVal(v) {
+            if (v == null || v === "") return 0;
+            const n = parseFloat(String(v).replace(/,/g, ""));
+            return isNaN(n) ? 0 : n;
+        }
+
+        function buildCategorySales(rows) {
+            const catKey = guessColumn(headers, ["category", "categories", "cat", "product_category"]);
+            const salesKey = guessColumn(headers, ["sales", "units", "qty", "quantity", "volume", "reviews"]);
+            const revKey = guessColumn(headers, ["revenue", "amount", "total", "price"]);
+            const map = {};
+            rows.forEach(function (row) {
+                const cat = catKey ? (row[catKey] || "Other") : "All";
+                let val = 0;
+                if (salesKey) val = numVal(row[salesKey]);
+                else if (revKey) val = numVal(row[revKey]);
+                else val = 1;
+                map[cat] = (map[cat] || 0) + (val || 0);
+            });
+            return map;
+        }
+
+        function updateCategoryDropdown(rows) {
+            const catKey = guessColumn(headers, ["category", "categories", "cat", "product_category"]);
+            const sel = document.getElementById("categoryFilter");
+            sel.innerHTML = '<option value="all">All categories</option>';
+            if (!catKey) return;
+            const seen = {};
+            rows.forEach(function (r) {
+                const c = r[catKey]; if (c && !seen[c]) { seen[c] = true; }
+            });
+            Object.keys(seen).sort().forEach(function (c) {
+                const opt = document.createElement("option");
+                opt.value = c;
+                opt.textContent = c;
+                sel.appendChild(opt);
+            });
+        }
+
+        function filteredRows() {
+            if (!hasDataset) return [];
+            const catKey = guessColumn(headers, ["category", "categories", "cat", "product_category"]);
+            const cat = document.getElementById("categoryFilter").value;
+            let rows = parsedRows.slice();
+            if (catKey && cat !== "all") {
+                rows = rows.filter(function (r) { return String(r[catKey] || "") === cat; });
+            }
+            return rows;
+        }
+
+        function renderPreview() {
+            const thead = document.getElementById("previewHead");
+            const tbody = document.getElementById("previewBody");
+            const meta = document.getElementById("previewMeta");
+            tbody.innerHTML = "";
+
+            if (!hasDataset || !headers.length) {
+                meta.textContent = "";
+                thead.innerHTML = '<tr><th class="empty-msg" colspan="99">No data rows to preview.</th></tr>';
+                return;
+            }
+
+            let rows = filteredRows();
+            const totalAvailable = rows.length;
+            const sort = document.getElementById("sortBy").value;
+            const salesKey = guessColumn(headers, ["sales", "units", "qty", "quantity", "reviews"]);
+            const nameKey = guessColumn(headers, ["product", "name", "title", "item"]);
+            if (sort === "sales_desc" && salesKey) {
+                rows = rows.slice().sort(function (a, b) { return numVal(b[salesKey]) - numVal(a[salesKey]); });
+            } else if (sort === "name_asc" && nameKey) {
+                rows = rows.slice().sort(function (a, b) {
+                    return String(a[nameKey]).localeCompare(String(b[nameKey]));
+                });
+            }
+            const rowLimitEl = document.getElementById("rowLimit");
+            const rawLimit = rowLimitEl ? rowLimitEl.value : "all";
+            let limit;
+            if (rawLimit === "all") {
+                limit = rows.length;
+            } else {
+                limit = parseInt(rawLimit, 10) || 10;
+            }
+            const showing = Math.min(rows.length, limit);
+            rows = rows.slice(0, limit);
+
+            meta.textContent = "Showing " + showing + " of " + totalAvailable + " row(s) in the current filter. Total rows in dataset: " + parsedRows.length + ".";
+
+            thead.innerHTML = "<tr>" + headers.map(function (h) {
+                return "<th>" + escapeHtml(h) + "</th>";
+            }).join("") + "</tr>";
+            rows.forEach(function (row) {
+                const tr = document.createElement("tr");
+                headers.forEach(function (h) {
+                    const td = document.createElement("td");
+                    td.textContent = row[h] != null ? String(row[h]) : "";
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        function escapeHtml(s) {
+            const d = document.createElement("div");
+            d.textContent = s;
+            return d.innerHTML;
+        }
+
+        function destroyCharts() {
+            ["bar", "pie", "line"].forEach(function (key) {
+                if (charts[key]) {
+                    charts[key].destroy();
+                    charts[key] = null;
+                }
+            });
+        }
+
+        function refreshCharts() {
+            destroyCharts();
+            if (!hasDataset || typeof Chart === "undefined") return;
+
+            const rows = filteredRows();
+            const map = buildCategorySales(rows);
+            const labels = Object.keys(map);
+            const data = labels.map(function (k) { return map[k]; });
+
+            const commonOpts = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { boxWidth: 12, font: { size: 11 } } }
+                }
+            };
+
+            const barCtx = document.getElementById("chartBar");
+            const pieCtx = document.getElementById("chartPie");
+            const lineCtx = document.getElementById("chartLine");
+
+            if (labels.length > 0) {
+                charts.bar = new Chart(barCtx, {
+                    type: "bar",
+                    data: {
+                        labels: labels,
+                        datasets: [{ label: "Total", data: data, backgroundColor: "#3b82f6" }]
+                    },
+                    options: commonOpts
+                });
+                charts.pie = new Chart(pieCtx, {
+                    type: "doughnut",
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: data,
+                            backgroundColor: ["#2563eb", "#7c3aed", "#059669", "#d97706", "#dc2626", "#0891b2"]
+                        }]
+                    },
+                    options: commonOpts
+                });
+            }
+
+            const metric = document.getElementById("metric").value;
+            const salesKey = guessColumn(headers, ["sales", "units", "qty", "reviews"]);
+            const ratingKey = guessColumn(headers, ["rating", "stars", "score"]);
+            const revKey = guessColumn(headers, ["revenue", "amount", "price"]);
+            const valueScoreKey = guessColumn(headers, ["valuescore", "value_score"]);
+            const recKey = guessColumn(headers, ["recommended", "recommend"]);
+            let lineLabels = [];
+            let lineData = [];
+            rows.forEach(function (row, idx) {
+                lineLabels.push(String(idx + 1));
+                if (metric === "rating" && ratingKey) lineData.push(numVal(row[ratingKey]));
+                else if (metric === "revenue" && revKey) lineData.push(numVal(row[revKey]));
+                else if (metric === "value_score" && valueScoreKey) lineData.push(numVal(row[valueScoreKey]));
+                else if (metric === "recommended" && recKey) {
+                    const v = row[recKey];
+                    const s = v != null ? String(v).trim().toLowerCase() : "";
+                    lineData.push(s === "yes" || s === "y" || s === "1" || s === "true" ? 1 : 0);
+                }
+                else if (salesKey) lineData.push(numVal(row[salesKey]));
+                else lineData.push(numVal(row[headers[0]]));
+            });
+            if (lineLabels.length > 0) {
+                charts.line = new Chart(lineCtx, {
+                    type: "line",
+                    data: {
+                        labels: lineLabels,
+                        datasets: [{
+                            label: metric,
+                            data: lineData,
+                            borderColor: "#2563eb",
+                            tension: 0.2,
+                            fill: false
+                        }]
+                    },
+                    options: commonOpts
+                });
+            }
+        }
+
+        const pre = document.getElementById("preloaded-data");
+        if (pre && pre.textContent.trim()) {
+            try {
+                const data = JSON.parse(pre.textContent);
+                headers = data.headers || [];
+                parsedRows = data.rows || [];
+                hasDataset = headers.length > 0;
+                if (hasDataset) {
+                    updateCategoryDropdown(parsedRows);
+                    renderPreview();
+                    refreshCharts();
+                }
+            } catch (e) {
+                document.getElementById("previewHead").innerHTML =
+                    '<tr><th class="empty-msg" colspan="99">Could not parse dataset payload.</th></tr>';
+            }
+        }
+
+        ["metric", "categoryFilter", "sortBy", "rowLimit"].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener("change", function () {
+                if (!hasDataset) return;
+                renderPreview();
+                refreshCharts();
+            });
+        });
+
+        function setActiveNav() {
+            const id = window.location.hash || "#sec-dashboard";
+            document.querySelectorAll(".nav-item[data-section]").forEach(function (el) {
+                el.classList.toggle("active", el.getAttribute("href") === id);
+            });
+        }
+        document.querySelectorAll(".nav-item[href^='#']").forEach(function (el) {
+            el.addEventListener("click", function () {
+                window.setTimeout(setActiveNav, 0);
+            });
+        });
+        window.addEventListener("hashchange", setActiveNav);
+        setActiveNav();
+
+        let predictionDonutChart = null;
+        function initPredictionDonut() {
+            const dataEl = document.getElementById("prediction-summary-data");
+            const canvas = document.getElementById("chartPredictionDonut");
+            if (!dataEl || !canvas || typeof Chart === "undefined") return;
+            let d;
+            try {
+                d = JSON.parse(dataEl.textContent);
+            } catch (e) {
+                return;
+            }
+            if (predictionDonutChart) {
+                predictionDonutChart.destroy();
+                predictionDonutChart = null;
+            }
+            const labels = ["Good (predicted)", "At-risk (predicted)", "Unrated / pending"];
+            const values = [d.good || 0, d.bad || 0, d.neutral || 0];
+            const colors = ["#059669", "#dc2626", "#cbd5e1"];
+            const sum = values.reduce(function (a, b) { return a + b; }, 0);
+            if (sum === 0) {
+                return;
+            }
+            predictionDonutChart = new Chart(canvas, {
+                type: "doughnut",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: colors,
+                        borderWidth: 2,
+                        borderColor: "#ffffff"
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: "62%",
+                    plugins: {
+                        legend: {
+                            position: "bottom",
+                            labels: { boxWidth: 12, padding: 10, font: { size: 11 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                afterLabel: function (item) {
+                                    const v = values[item.dataIndex];
+                                    const pct = sum ? ((100 * v / sum).toFixed(1)) : "0";
+                                    return v + " SKU · " + pct + "% of catalog";
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        initPredictionDonut();
+
+        (function () {
+            const btn = document.getElementById("btnAiDetailedInsights");
+            const panel = document.getElementById("aiDetailedInsightsPanel");
+            const label = document.getElementById("btnAiDetailedInsightsLabel");
+            if (!btn || !panel || !label) return;
+            btn.addEventListener("click", function () {
+                const isHidden = panel.hasAttribute("hidden");
+                if (isHidden) {
+                    panel.removeAttribute("hidden");
+                    btn.setAttribute("aria-expanded", "true");
+                    label.textContent = "Hide detailed insights";
+                } else {
+                    panel.setAttribute("hidden", "");
+                    btn.setAttribute("aria-expanded", "false");
+                    label.textContent = "View detailed insights";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

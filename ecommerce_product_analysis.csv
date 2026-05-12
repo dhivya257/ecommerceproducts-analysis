@@ -1,0 +1,151 @@
+﻿Product_ID,Product_Name,Category,Price ($),Discount (%),Rating (1-5),Num_Reviews,Review_Text,Stock_Status,Value_Score,Value_Tier,Product_Label
+PRD-1000,TechPro Hoodie,Clothing,49.25,5,3.1,429,Neither great nor terrible.,In Stock,0.733,Medium Value,Average Product
+PRD-1001,UltraGear Hoodie,Clothing,27.3,0,5,541,"Top-notch quality, would buy again.",In Stock,0.978,High Value,Good Product
+PRD-1002,TechPro Wireless Headphones,Electronics,10.46,20,2.9,218,"Average product, does the job.",In Stock,0.74,Medium Value,Bad Product
+PRD-1003,PureTouch Novel Collection,Books,22.53,15,3.7,5,"Acceptable, but expected better.",In Stock,0.826,High Value,Average Product
+PRD-1004,SwiftEdge Yoga Mat,Sports,83.11,5,4.7,5,"Top-notch quality, would buy again.",In Stock,0.898,High Value,Good Product
+PRD-1005,SportZone Moisturizer,Beauty,10.38,30,2.6,5,"Not worth the money, very disappointing.",In Stock,0.704,Medium Value,Bad Product
+PRD-1006,FunWorld Cotton T-Shirt,Clothing,55.12,10,3.5,499,"Okay product, nothing special.",In Stock,0.776,High Value,Average Product
+PRD-1007,PureTouch USB Hub,Electronics,67.53,15,3.6,377,"Good enough, but has some flaws.",In Stock,0.778,High Value,Average Product
+PRD-1008,EcoVibe Gym Gloves,Sports,73.29,30,3.5,586,"Good enough, but has some flaws.",In Stock,0.761,High Value,Average Product
+PRD-1009,PureTouch Python Programming,Books,6.15,5,2.9,813,"Okay product, nothing special.",In Stock,0.743,Medium Value,Bad Product
+PRD-1010,EcoVibe Denim Jeans,Clothing,26.65,15,3,348,"Acceptable, but expected better.",In Stock,0.739,Medium Value,Average Product
+PRD-1011,HomeEssentials Lip Balm,Beauty,242.1,25,4.8,44,"Great product, works perfectly as described.",In Stock,0.782,High Value,Average Product
+PRD-1012,NovaBrand Knife Set,Home & Kitchen,11.12,15,5,648,"Incredible value, exceeded my expectations.",In Stock,0.991,High Value,Good Product
+PRD-1013,UltraGear Business Strategy,Books,26.06,30,4.2,392,Best purchase I've made this year!,In Stock,0.883,High Value,Good Product
+PRD-1014,SwiftEdge Smart Watch,Electronics,15.03,0,2.5,5,"Misleading description, very unhappy.",In Stock,0.688,Medium Value,Bad Product
+PRD-1015,UltraGear Self Help Book,Books,14.89,25,3,614,Decent quality for the price.,In Stock,0.748,Medium Value,Average Product
+PRD-1016,HomeEssentials Resistance Bands,Sports,23.62,20,2.4,383,Overpriced for the quality provided.,In Stock,0.669,Medium Value,Bad Product
+PRD-1017,GlowUp Puzzle Set,Toys,498.92,5,3.9,502,"Acceptable, but expected better.",In Stock,0.469,Low Value,Average Product
+PRD-1018,SwiftEdge Cotton T-Shirt,Clothing,26.52,5,4.1,571,Decent quality for the price.,In Stock,0.871,High Value,Good Product
+PRD-1019,PeakLine Building Blocks,Toys,56.93,20,3.3,272,"Good enough, but has some flaws.",In Stock,0.75,High Value,Average Product
+PRD-1020,NovaBrand Yoga Mat,Sports,372.11,0,3.4,624,"Good enough, but has some flaws.",In Stock,0.51,Medium Value,Bad Product
+PRD-1021,SwiftEdge Gym Gloves,Sports,13.5,10,2.4,50,Product looks nothing like the pictures.,In Stock,0.677,Medium Value,Bad Product
+PRD-1022,TechPro Sofa Cover,Furniture,91.3,10,4.7,424,Super fast delivery and amazing build quality.,In Stock,0.891,High Value,Good Product
+PRD-1023,EcoVibe Hoodie,Clothing,50.89,25,4.3,188,Best purchase I've made this year!,In Stock,0.875,High Value,Good Product
+PRD-1024,GlowUp Coffee Maker,Home & Kitchen,315.75,30,5,434,"Excellent quality for the price, highly recommend!",In Stock,0.747,Medium Value,Average Product
+PRD-1025,ComfortHome Face Serum,Beauty,37.83,10,1.9,555,Stopped working after one week.,In Stock,0.598,Medium Value,Bad Product
+PRD-1026,TechPro Data Science Guide,Books,26.94,0,2.1,610,Would not recommend to anyone.,In Stock,0.63,Medium Value,Bad Product
+PRD-1027,SwiftEdge Polo Shirt,Clothing,83.6,5,3.8,439,"Acceptable, but expected better.",In Stock,0.789,High Value,Average Product
+PRD-1028,SportZone Rice Cooker,Home & Kitchen,91.06,15,3.4,535,Decent quality for the price.,In Stock,0.735,Medium Value,Average Product
+PRD-1029,PureTouch Business Strategy,Books,14.97,25,2.7,224,"Misleading description, very unhappy.",In Stock,0.712,Medium Value,Bad Product
+PRD-1030,BrightChoice Storage Cabinet,Furniture,280.59,5,4.6,639,"Great product, works perfectly as described.",In Stock,0.728,Medium Value,Average Product
+PRD-1031,TechPro Sunscreen SPF50,Beauty,321.56,20,4,478,"Average product, does the job.",In Stock,0.623,Medium Value,Average Product
+PRD-1032,PureTouch Hoodie,Clothing,123.55,0,5,393,"Excellent quality for the price, highly recommend!",In Stock,0.901,High Value,Average Product
+PRD-1033,StyleMax Sunscreen SPF50,Beauty,195.2,25,3.9,268,Decent quality for the price.,In Stock,0.712,Medium Value,Average Product
+PRD-1034,PureTouch Rice Cooker,Home & Kitchen,19.4,5,4.8,277,"Fantastic product, love every bit of it!",In Stock,0.96,High Value,Good Product
+PRD-1035,ReadMore Building Blocks,Toys,138.77,15,4.3,291,"Top-notch quality, would buy again.",In Stock,0.805,High Value,Average Product
+PRD-1036,ComfortHome Art Kit,Toys,33.79,25,3.7,277,"Average product, does the job.",In Stock,0.817,High Value,Average Product
+PRD-1037,FunWorld Laptop Stand,Electronics,13.48,30,3.3,451,Decent quality for the price.,In Stock,0.785,High Value,Average Product
+PRD-1038,ReadMore Finance 101,Books,61.4,15,3.2,700,"Okay product, nothing special.",In Stock,0.735,Medium Value,Average Product
+PRD-1039,ReadMore Office Chair,Furniture,277.25,30,3.1,343,"Good enough, but has some flaws.",In Stock,0.55,Medium Value,Bad Product
+PRD-1040,TechPro Hoodie,Clothing,29.97,30,3.6,241,"Average product, does the job.",Low Stock,0.808,High Value,Average Product
+PRD-1041,HomeEssentials Self Help Book,Books,63.99,5,3.8,425,"Acceptable, but expected better.",In Stock,0.805,High Value,Average Product
+PRD-1042,HomeEssentials USB Hub,Electronics,5.05,15,3.8,348,Meets basic expectations only.,In Stock,0.852,High Value,Average Product
+PRD-1043,SportZone Bedside Table,Furniture,22.41,25,4.6,537,"Fantastic product, love every bit of it!",In Stock,0.934,High Value,Good Product
+PRD-1044,ReadMore Blender,Home & Kitchen,10.44,0,2.7,696,"Poor quality, broke after a few uses.",In Stock,0.716,Medium Value,Bad Product
+PRD-1045,TechPro Face Serum,Beauty,70.89,20,4.5,897,Super fast delivery and amazing build quality.,In Stock,0.883,High Value,Good Product
+PRD-1046,NovaBrand Wireless Headphones,Electronics,26.28,0,3,580,"Average product, does the job.",In Stock,0.739,Medium Value,Average Product
+PRD-1047,FunWorld Python Programming,Books,28.53,20,3.6,224,"Good enough, but has some flaws.",In Stock,0.809,High Value,Average Product
+PRD-1048,PeakLine Wireless Headphones,Electronics,59.34,20,4,258,"Good enough, but has some flaws.",In Stock,0.833,High Value,Good Product
+PRD-1049,BrightChoice Lip Balm,Beauty,10.1,25,2.4,468,"Cheap materials, feels very flimsy.",In Stock,0.68,Medium Value,Bad Product
+PRD-1050,FunWorld Resistance Bands,Sports,77.01,10,4.5,309,"Works flawlessly, very satisfied.",In Stock,0.878,High Value,Good Product
+PRD-1051,TechPro Running Shorts,Clothing,20.52,20,2.7,269,"Not worth the money, very disappointing.",In Stock,0.708,Medium Value,Bad Product
+PRD-1052,NovaBrand Business Strategy,Books,152.98,10,4.1,489,"Average product, does the job.",In Stock,0.77,High Value,Average Product
+PRD-1053,GlowUp Business Strategy,Books,41.04,30,4.2,676,"Incredible value, exceeded my expectations.",In Stock,0.871,High Value,Good Product
+PRD-1054,UltraGear Webcam,Electronics,50.95,25,3.7,298,Decent quality for the price.,In Stock,0.803,High Value,Average Product
+PRD-1055,StyleMax Yoga Mat,Sports,396.96,5,4.5,545,"Incredible value, exceeded my expectations.",In Stock,0.622,Medium Value,Average Product
+PRD-1056,PureTouch Business Strategy,Books,10.09,25,4.8,133,"Incredible value, exceeded my expectations.",In Stock,0.968,High Value,Good Product
+PRD-1057,SportZone Office Chair,Furniture,136.92,15,4.5,436,"Incredible value, exceeded my expectations.",In Stock,0.83,High Value,Average Product
+PRD-1058,TechPro Smart Watch,Electronics,83.97,25,4.2,561,Super fast delivery and amazing build quality.,In Stock,0.837,High Value,Good Product
+PRD-1059,NovaBrand Sofa Cover,Furniture,15.69,0,3.8,171,"Average product, does the job.",In Stock,0.843,High Value,Average Product
+PRD-1060,NovaBrand Air Fryer,Home & Kitchen,25.86,20,3.7,45,Decent quality for the price.,In Stock,0.823,High Value,Average Product
+PRD-1061,HomeEssentials Building Blocks,Toys,51.58,30,3,514,Meets basic expectations only.,In Stock,0.719,Medium Value,Average Product
+PRD-1062,BrightChoice Smart Watch,Electronics,44.7,5,3.4,67,"Average product, does the job.",In Stock,0.772,High Value,Average Product
+PRD-1063,SwiftEdge Sunscreen SPF50,Beauty,91.88,15,4.8,453,Super fast delivery and amazing build quality.,In Stock,0.902,High Value,Good Product
+PRD-1064,EcoVibe Data Science Guide,Books,98.32,30,3.3,386,"Acceptable, but expected better.",In Stock,0.717,Medium Value,Average Product
+PRD-1065,HomeEssentials Laptop Stand,Electronics,94.7,30,3.3,146,"Acceptable, but expected better.",In Stock,0.72,Medium Value,Average Product
+PRD-1066,SportZone Data Science Guide,Books,414.94,0,4.8,290,"Excellent quality for the price, highly recommend!",In Stock,0.644,Medium Value,Average Product
+PRD-1067,ReadMore Bookshelf,Furniture,87.15,15,4,713,"Okay product, nothing special.",In Stock,0.81,High Value,Good Product
+PRD-1068,ReadMore Python Programming,Books,76.2,15,2.9,341,"Okay product, nothing special.",In Stock,0.687,Medium Value,Bad Product
+PRD-1069,SwiftEdge Winter Jacket,Clothing,54.58,20,3.1,470,Neither great nor terrible.,In Stock,0.728,Medium Value,Average Product
+PRD-1070,TechPro Face Serum,Beauty,450.81,10,4.2,535,"Incredible value, exceeded my expectations.",In Stock,0.543,Medium Value,Average Product
+PRD-1071,StyleMax Webcam,Electronics,273.82,25,3.8,5,"Okay product, nothing special.",In Stock,0.637,Medium Value,Average Product
+PRD-1072,PeakLine Board Game,Toys,146.26,20,3.7,221,"Okay product, nothing special.",In Stock,0.727,Medium Value,Average Product
+PRD-1073,PureTouch USB Hub,Electronics,30.12,30,4.1,446,Neither great nor terrible.,In Stock,0.868,High Value,Good Product
+PRD-1074,GlowUp Self Help Book,Books,34.9,25,4.2,147,"Works flawlessly, very satisfied.",In Stock,0.876,High Value,Good Product
+PRD-1075,UltraGear Face Serum,Beauty,387.89,10,4.3,64,"Incredible value, exceeded my expectations.",In Stock,0.606,Medium Value,Average Product
+PRD-1076,GlowUp Doll Set,Toys,378.88,20,4.8,616,Best purchase I've made this year!,In Stock,0.673,Medium Value,Average Product
+PRD-1077,UltraGear Doll Set,Toys,77.41,5,2.9,115,"Good enough, but has some flaws.",In Stock,0.686,Medium Value,Bad Product
+PRD-1078,FunWorld Water Bottle,Sports,433.48,10,4.5,414,Best purchase I've made this year!,In Stock,0.593,Medium Value,Average Product
+PRD-1079,SwiftEdge Board Game,Toys,342.66,10,4.6,1313,"Fantastic product, love every bit of it!",In Stock,0.678,Medium Value,Average Product
+PRD-1080,UltraGear Bookshelf,Furniture,304.46,30,5,597,Super fast delivery and amazing build quality.,In Stock,0.756,High Value,Average Product
+PRD-1081,SportZone Polo Shirt,Clothing,365.53,20,4.1,539,"Average product, does the job.",In Stock,0.6,Medium Value,Average Product
+PRD-1082,UltraGear Business Strategy,Books,45.72,5,4.1,136,"Average product, does the job.",In Stock,0.855,High Value,Good Product
+PRD-1083,ReadMore USB Hub,Electronics,20.28,30,5,5,"Fantastic product, love every bit of it!",In Stock,0.984,High Value,Good Product
+PRD-1084,BrightChoice Art Kit,Toys,19.39,25,3.1,370,"Acceptable, but expected better.",In Stock,0.756,High Value,Average Product
+PRD-1085,FunWorld Bookshelf,Furniture,8.69,25,3,622,Meets basic expectations only.,Low Stock,0.753,High Value,Average Product
+PRD-1086,SwiftEdge Running Shorts,Clothing,10.47,30,5,382,"Fantastic product, love every bit of it!",In Stock,0.992,High Value,Good Product
+PRD-1087,NovaBrand Bluetooth Speaker,Electronics,27.93,0,2.8,404,Product looks nothing like the pictures.,In Stock,0.714,Medium Value,Bad Product
+PRD-1088,UltraGear Storage Cabinet,Furniture,29.69,20,5,810,"Fantastic product, love every bit of it!",In Stock,0.976,High Value,Good Product
+PRD-1089,EcoVibe Board Game,Toys,61.21,5,2.4,396,Would not recommend to anyone.,In Stock,0.639,Medium Value,Bad Product
+PRD-1090,SportZone Bookshelf,Furniture,435.94,10,4,5,Meets basic expectations only.,In Stock,0.531,Medium Value,Average Product
+PRD-1091,UltraGear Bookshelf,Furniture,11.86,0,4,566,"Okay product, nothing special.",In Stock,0.871,High Value,Good Product
+PRD-1092,SportZone Business Strategy,Books,52.38,20,3.7,270,Decent quality for the price.,In Stock,0.802,High Value,Average Product
+PRD-1093,ReadMore Toaster,Home & Kitchen,22.34,25,5,451,"Great product, works perfectly as described.",In Stock,0.982,High Value,Good Product
+PRD-1094,FunWorld Remote Car,Toys,67.98,15,4.3,762,Best purchase I've made this year!,In Stock,0.862,High Value,Good Product
+PRD-1095,FunWorld Board Game,Toys,96.21,0,2.8,228,Overpriced for the quality provided.,In Stock,0.659,Medium Value,Bad Product
+PRD-1096,TechPro Study Desk,Furniture,50.9,15,3.8,818,Meets basic expectations only.,In Stock,0.815,High Value,Average Product
+PRD-1097,NovaBrand Art Kit,Toys,23.36,30,1,93,"Cheap materials, feels very flimsy.",In Stock,0.501,Medium Value,Bad Product
+PRD-1098,ReadMore Study Desk,Furniture,15.89,0,1.5,24,"Misleading description, very unhappy.",In Stock,0.567,Medium Value,Bad Product
+PRD-1099,PureTouch Puzzle Set,Toys,88.83,5,3.6,382,"Good enough, but has some flaws.",In Stock,0.761,High Value,Average Product
+PRD-1100,BrightChoice USB Hub,Electronics,71.43,25,4,936,"Average product, does the job.",Low Stock,0.823,High Value,Good Product
+PRD-1101,HomeEssentials Doll Set,Toys,172.69,10,3.7,465,"Okay product, nothing special.",In Stock,0.706,Medium Value,Average Product
+PRD-1102,ComfortHome Business Strategy,Books,13.43,15,3.3,365,Meets basic expectations only.,In Stock,0.785,High Value,Average Product
+PRD-1103,SportZone Building Blocks,Toys,62.92,25,4.1,515,"Average product, does the job.",In Stock,0.842,High Value,Good Product
+PRD-1104,ReadMore Hair Oil,Beauty,34.8,25,3.5,877,Meets basic expectations only.,Low Stock,0.792,High Value,Average Product
+PRD-1105,ReadMore Bluetooth Speaker,Electronics,88.74,20,3.9,497,Decent quality for the price.,In Stock,0.797,High Value,Average Product
+PRD-1106,ComfortHome Knife Set,Home & Kitchen,145.75,5,4,401,Neither great nor terrible.,In Stock,0.763,High Value,Average Product
+PRD-1107,SwiftEdge Jump Rope,Sports,9.19,20,2.9,562,Neither great nor terrible.,In Stock,0.741,Medium Value,Bad Product
+PRD-1108,SwiftEdge Denim Jeans,Clothing,29.11,0,4.5,713,"Excellent quality for the price, highly recommend!",In Stock,0.917,High Value,Good Product
+PRD-1109,PeakLine Gym Gloves,Sports,463.2,15,4.8,507,Best purchase I've made this year!,In Stock,0.605,Medium Value,Average Product
+PRD-1110,PeakLine Hoodie,Clothing,25.76,5,4.1,172,Neither great nor terrible.,In Stock,0.871,High Value,Good Product
+PRD-1111,EcoVibe Gym Gloves,Sports,340.16,0,4.3,379,"Excellent quality for the price, highly recommend!",In Stock,0.644,Medium Value,Average Product
+PRD-1112,NovaBrand Eye Cream,Beauty,76.3,0,3.5,640,Neither great nor terrible.,In Stock,0.759,High Value,Average Product
+PRD-1113,TechPro Eye Cream,Beauty,428.92,0,4.2,624,"Works flawlessly, very satisfied.",In Stock,0.561,Medium Value,Average Product
+PRD-1114,PureTouch Bookshelf,Furniture,274.19,25,4.1,415,Neither great nor terrible.,In Stock,0.673,Medium Value,Average Product
+PRD-1115,PeakLine Water Bottle,Sports,409.85,15,5,355,"Incredible value, exceeded my expectations.",In Stock,0.672,Medium Value,Average Product
+PRD-1116,EcoVibe Moisturizer,Beauty,25.76,0,3.3,563,"Acceptable, but expected better.",In Stock,0.775,High Value,Average Product
+PRD-1117,SwiftEdge Self Help Book,Books,19.24,25,3.8,317,"Okay product, nothing special.",In Stock,0.841,High Value,Average Product
+PRD-1118,ComfortHome Smart Watch,Electronics,172.73,5,5,616,"Incredible value, exceeded my expectations.",In Stock,0.862,High Value,Average Product
+PRD-1119,SportZone Sunscreen SPF50,Beauty,79.08,10,3.2,46,"Average product, does the job.",In Stock,0.721,Medium Value,Average Product
+PRD-1120,StyleMax Data Science Guide,Books,80.4,15,4.6,516,Best purchase I've made this year!,In Stock,0.888,High Value,Good Product
+PRD-1121,UltraGear Sofa Cover,Furniture,296.32,30,4.3,125,"Great product, works perfectly as described.",Low Stock,0.679,Medium Value,Average Product
+PRD-1122,ReadMore Foam Roller,Sports,22.29,10,1.4,792,"Misleading description, very unhappy.",In Stock,0.55,Medium Value,Bad Product
+PRD-1123,NovaBrand Storage Cabinet,Furniture,237.5,25,3.8,269,"Okay product, nothing special.",In Stock,0.666,Medium Value,Average Product
+PRD-1124,PureTouch Eye Cream,Beauty,11.77,10,4.1,689,"Average product, does the job.",In Stock,0.883,High Value,Good Product
+PRD-1125,GlowUp Python Programming,Books,23.56,30,3.7,223,Decent quality for the price.,In Stock,0.825,High Value,Average Product
+PRD-1126,ReadMore Novel Collection,Books,17.1,25,4.1,568,Meets basic expectations only.,In Stock,0.878,High Value,Good Product
+PRD-1127,StyleMax Resistance Bands,Sports,12.4,10,2.1,5,Stopped working after one week.,In Stock,0.642,Medium Value,Bad Product
+PRD-1128,PureTouch Webcam,Electronics,150.63,0,3.9,690,"Average product, does the job.",In Stock,0.747,Medium Value,Average Product
+PRD-1129,PureTouch Resistance Bands,Sports,20.94,30,3.8,718,"Average product, does the job.",In Stock,0.839,High Value,Average Product
+PRD-1130,PeakLine Smart Watch,Electronics,62.85,15,3.8,348,Decent quality for the price.,In Stock,0.806,High Value,Average Product
+PRD-1131,SportZone USB Hub,Electronics,37.98,0,4.3,143,"Fantastic product, love every bit of it!",In Stock,0.886,High Value,Good Product
+PRD-1132,PeakLine Hoodie,Clothing,78.04,5,4.4,372,"Incredible value, exceeded my expectations.",In Stock,0.866,High Value,Good Product
+PRD-1133,ReadMore Cotton T-Shirt,Clothing,69.06,15,4.6,249,Best purchase I've made this year!,In Stock,0.897,High Value,Good Product
+PRD-1134,ComfortHome Doll Set,Toys,12.43,20,3.6,595,"Okay product, nothing special.",In Stock,0.822,High Value,Average Product
+PRD-1135,PeakLine Laptop Stand,Electronics,139.69,30,4.4,156,Best purchase I've made this year!,In Stock,0.816,High Value,Average Product
+PRD-1136,UltraGear Yoga Mat,Sports,162.82,5,5,451,"Great product, works perfectly as described.",In Stock,0.87,High Value,Average Product
+PRD-1137,TechPro Toaster,Home & Kitchen,61.53,20,5,158,"Incredible value, exceeded my expectations.",In Stock,0.951,High Value,Good Product
+PRD-1138,ReadMore Smart Watch,Electronics,79.48,25,3.9,594,"Acceptable, but expected better.",In Stock,0.804,High Value,Average Product
+PRD-1139,UltraGear Denim Jeans,Clothing,94.66,30,3.3,200,Neither great nor terrible.,In Stock,0.72,Medium Value,Average Product
+PRD-1140,FunWorld Python Programming,Books,68.11,25,4.8,5,"Incredible value, exceeded my expectations.",In Stock,0.922,High Value,Good Product
+PRD-1141,StyleMax Air Fryer,Home & Kitchen,9.15,10,3.8,819,Neither great nor terrible.,In Stock,0.849,High Value,Average Product
+PRD-1142,ComfortHome Yoga Mat,Sports,16.71,10,4.1,592,"Acceptable, but expected better.",In Stock,0.879,High Value,Good Product
+PRD-1143,NovaBrand Water Bottle,Sports,17.34,0,2.2,807,"Poor quality, broke after a few uses.",In Stock,0.65,Medium Value,Bad Product
+PRD-1144,PureTouch Remote Car,Toys,341.48,0,4.3,279,Best purchase I've made this year!,In Stock,0.643,Medium Value,Average Product
+PRD-1145,SwiftEdge Laptop Stand,Electronics,428.56,20,3.3,688,Meets basic expectations only.,Low Stock,0.453,Low Value,Bad Product
+PRD-1146,ComfortHome Rice Cooker,Home & Kitchen,360.6,10,4.5,419,"Top-notch quality, would buy again.",In Stock,0.652,Medium Value,Average Product
+PRD-1147,StyleMax Bedside Table,Furniture,54.35,10,2.7,200,"Not worth the money, very disappointing.",In Stock,0.681,Medium Value,Bad Product
+PRD-1148,GlowUp Toaster,Home & Kitchen,22.33,10,3.8,425,"Acceptable, but expected better.",In Stock,0.838,High Value,Average Product
+PRD-1149,ComfortHome Wireless Headphones,Electronics,225.8,10,4.3,361,"Top-notch quality, would buy again.",In Stock,0.735,Medium Value,Average Product

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | Ecommerce Product Analyzer</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1f2937;
+        }
+        .container {
+            width: min(1100px, 94%);
+            margin: 32px auto;
+        }
+        .page-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+        h1, h2, h3 {
+            margin-top: 0;
+        }
+        p { color: #4b5563; }
+        .section-grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+        .insight-card, .recommendation-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+            background: #f9fafb;
+        }
+        .insight-card h3, .recommendation-card h3 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        .recommendation-list {
+            margin: 0;
+            padding-left: 18px;
+            color: #374151;
+        }
+        .recommendation-list li { margin-bottom: 10px; }
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px 10px;
+            font-size: 0.95rem;
+        }
+        th { background: #f3f4f6; }
+        .top-table {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+        }
+        .top-table th {
+            background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .top-table tbody tr:nth-child(odd) {
+            background: #f8fbff;
+        }
+        .top-table tbody tr:hover {
+            background: #e0efff;
+        }
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
+        }
+        .rank-1 { background: #f59e0b; }
+        .rank-2 { background: #6b7280; }
+        .rank-3 { background: #4b5563; }
+        .rank-default { background: #2563eb; }
+        .rank-icon {
+            display: inline-block;
+            margin-right: 8px;
+            font-size: 0.95rem;
+        }
+        .banner {
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+        .back {
+            display: inline-block;
+            margin-top: 18px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="page-head">
+            <div>
+                <h1>User Dashboard</h1>
+                <p>View recommended products, AI-generated insights, and the top performing product list without signing in.</p>
+            </div>
+            <a class="back" href="/">Back to Home</a>
+        </div>
+
+        {% if dataset_error %}
+            <div class="banner">Unable to load product data: {{ dataset_error }}</div>
+        {% endif %}
+
+        <section class="card">
+            <h2>Recommended products</h2>
+            {% if recommended_products %}
+                <div class="section-grid">
+                    {% for product in recommended_products[:5] %}
+                        <article class="recommendation-card">
+                            <h3>{{ product.get('Name', product.get('Product_Name', 'Product')) }}</h3>
+                            <p><strong>Category:</strong> {{ product.get('Category', '–') }}</p>
+                            <p><strong>Rating:</strong> {{ product.get('Rating', product.get('Rating (1-5)', '–')) }} · <strong>Reviews:</strong> {{ product.get('Reviews', product.get('Num_Reviews', '–')) }}</p>
+                            <p><strong>Price:</strong> {{ product.get('Price($)', product.get('Price ($)', '–')) }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No recommended products were identified from the current dataset.</p>
+            {% endif %}
+        </section>
+
+        <section class="card">
+            <h2>AI insights</h2>
+            {% if ai_insight_details %}
+                <div class="section-grid">
+                    {% for insight in ai_insight_details %}
+                        <article class="insight-card">
+                            <h3>{{ insight.title }}</h3>
+                            <p>{{ insight.body }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No AI insight details are available for the current dataset.</p>
+            {% endif %}
+        </section>
+
+        <section class="card">
+            <h2>Top performance products</h2>
+            {% if top_performance_rows %}
+                <div class="table-wrap">
+                    <table class="top-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                {% for col in top_performance_headers if col|lower != 'recommended' %}
+                                    <th>{{ col }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in top_performance_rows %}
+                                <tr>
+                                    {% set rank_class = 'rank-default' %}
+                                    {% set rank_icon = '•' %}
+                                    {% if loop.index == 1 %}
+                                        {% set rank_class = 'rank-1' %}
+                                        {% set rank_icon = '★' %}
+                                    {% elif loop.index == 2 %}
+                                        {% set rank_class = 'rank-2' %}
+                                        {% set rank_icon = '★' %}
+                                    {% elif loop.index == 3 %}
+                                        {% set rank_class = 'rank-3' %}
+                                        {% set rank_icon = '★' %}
+                                    {% endif %}
+                                    <td><span class="rank-badge {{ rank_class }}"><span class="rank-icon">{{ rank_icon }}</span>{{ loop.index }}</span></td>
+                                    {% for col in top_performance_headers if col|lower != 'recommended' %}
+                                        <td>{{ row.get(col, '') }}</td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 14px; color: #4b5563;">Showing top {{ top_performance_rows|length }} products.</p>
+            {% else %}
+                <p>No performance data is available.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
